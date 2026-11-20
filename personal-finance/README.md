@@ -7,8 +7,8 @@ The public website preview uses the same interface with browser-local fictional 
 ## Run with Docker
 
 ```sh
-git clone https://github.com/banklinkorg/banklink-personal-finance-example.git
-cd banklink-personal-finance-example
+git clone https://github.com/banklinkorg/banklink-examples.git
+cd banklink-examples/personal-finance
 node scripts/setup.mjs
 docker compose up --build
 ```

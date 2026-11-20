@@ -7,8 +7,8 @@ A runnable, single-company accounting application for a fictional South African 
 Requirements: Docker with Compose; Node 22.13+ only if you use the setup script directly. Docker itself uses Node 24.
 
 ```sh
-git clone https://github.com/banklinkorg/banklink-accounting-example.git
-cd banklink-accounting-example
+git clone https://github.com/banklinkorg/banklink-examples.git
+cd banklink-examples/accounting
 node scripts/setup.mjs
 docker compose up --build
 ```
