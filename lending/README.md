@@ -53,7 +53,7 @@ The app accepts only test keys. Live keys, real bank credentials and production 
 
 ### Receiving the webhook
 
-With a live integration, completed access requests arrive at `POST /webhooks/banklink`, signed with your organisation's webhook secret. The receiver checks the `Banklink-Signature` header against the raw body with the SDK's `constructWebhookEvent`, matches the event to a pending application by `reference` and request ID, and attaches the transactions. Unsigned or tampered deliveries get a 400. To enable it, save the secret to a file and set:
+With a live integration, completed access requests arrive at `POST /webhooks/banklink`, signed with your organisation's webhook secret. The receiver checks the `Banklink-Signature` header against the raw body with the SDK's `constructWebhookEvent`, matches the event to the pending application by its access request ID, and attaches the transactions. Unsigned or tampered deliveries get a 400. To enable it, save the secret to a file and set:
 
 | Variable | Purpose |
 | --- | --- |

@@ -96,6 +96,8 @@ test("signed access-request webhooks attach statements to the pending applicatio
     assert.equal((await t.call("/api/applicants/lerato/request", {})).status, 200);
     assert.equal((await deliver(event, "wrong-secret")).status, 400);
     assert.equal((await (await deliver({ ...event, reference: "APP-1042" })).json()).ignored, true);
+    assert.equal((await (await deliver({ ...event, access_request_id: undefined })).json()).ignored, true);
+    assert.equal((await (await deliver({ ...event, access_request_id: "ar_other" })).json()).ignored, true);
     const ok = await deliver(event);
     assert.equal(ok.status, 200);
     assert.equal((await ok.json()).received, 2);

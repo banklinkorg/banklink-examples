@@ -103,7 +103,8 @@ export function createApp(config: Config) {
         return;
       }
       const s = read();
-      const a = s.applicants.find((x) => x.reference === event.reference && x.request?.status === "pending" && (!event.access_request_id || x.request.id === event.access_request_id));
+      // Bind deliveries to the exact pending request; a reference alone is not enough.
+      const a = event.access_request_id ? s.applicants.find((x) => x.request?.status === "pending" && x.request.id === event.access_request_id && (!event.reference || x.reference === event.reference)) : undefined;
       if (!a) {
         res.json({ ignored: true });
         return;
