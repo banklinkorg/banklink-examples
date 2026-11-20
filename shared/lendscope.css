@@ -1,0 +1,231 @@
+/* Lendscope keeps its own identity: ink sidebar, paper surfaces, ochre highlights. */
+.ls {
+  --ls-ink: #1c2230;
+  --ls-ink-2: #2a3244;
+  --ls-paper: #f7f5f0;
+  --ls-card: #fffefb;
+  --ls-line: #e5e0d5;
+  --ls-text: #232a36;
+  --ls-muted: #687083;
+  --ls-ochre: #b7791f;
+  --ls-ochre-soft: #f6ecd9;
+  --ls-good: #2f6b4f;
+  --ls-good-soft: #e5f0e9;
+  --ls-warn: #9a5b07;
+  --ls-warn-soft: #fbf0dc;
+  --ls-bad: #a3322a;
+  --ls-bad-soft: #f8e6e3;
+  display: flex;
+  min-height: 760px;
+  background: var(--ls-paper);
+  color: var(--ls-text);
+  font-family: "Red Hat Text Variable", "Red Hat Text", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  border-radius: 14px; /* deslop-ok: Lendscope example owns its rounded theme. */
+  overflow: hidden;
+}
+.ls * { box-sizing: border-box; }
+.ls h1, .ls h2, .ls p, .ls ol, .ls ul, .ls fieldset { margin: 0; padding: 0; }
+.ls ol, .ls ul { list-style: none; }
+.ls button, .ls input, .ls select, .ls textarea { font: inherit; color: inherit; }
+.ls button {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--ls-line);
+  border-radius: 8px;
+  background: var(--ls-card);
+  padding: 8px 13px;
+  font-weight: 600;
+  font-size: 13px;
+  transition: background 0.15s, border-color 0.15s;
+}
+.ls button:hover { background: var(--ls-ochre-soft); }
+.ls button:disabled { cursor: wait; opacity: 0.6; }
+.ls :is(button, a, input, select, textarea):focus-visible { outline: 2px solid var(--ls-ochre); outline-offset: 2px; }
+.ls .ls-primary { background: var(--ls-ink); border-color: var(--ls-ink); color: #fff; padding: 10px 16px; }
+.ls .ls-primary:hover { background: var(--ls-ink-2); }
+
+/* Sidebar queue */
+.ls-side { flex: 0 0 272px; display: flex; flex-direction: column; background: var(--ls-ink); color: #d9dde6; padding: 22px 14px 16px; }
+.ls-brand { display: flex; align-items: center; gap: 10px; padding: 0 8px; font-family: "Red Hat Display Variable", "Red Hat Display", Arial, sans-serif; font-size: 21px; font-weight: 600; letter-spacing: -0.02em; color: #fff; }
+.ls-mark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: var(--ls-ochre); color: var(--ls-ink); }
+.ls-side-label { display: flex; justify-content: space-between; margin: 28px 8px 10px !important; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #9aa3b5; }
+.ls-side-label span { text-transform: none; letter-spacing: 0; color: #e9c58d; }
+.ls-queue { display: flex; flex-direction: column; gap: 4px; }
+.ls .ls-queue button { display: block; width: 100%; text-align: left; background: transparent; border: 1px solid transparent; color: inherit; padding: 10px 10px; font-weight: 400; }
+.ls .ls-queue button:hover { background: var(--ls-ink-2); }
+.ls .ls-queue button[aria-current] { background: var(--ls-ink-2); border-color: #3a4459; }
+.ls-queue-top, .ls-queue-bottom { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.ls-queue-top strong { color: #fff; font-weight: 600; font-size: 13.5px; }
+.ls-amount { font-variant-numeric: tabular-nums; font-size: 12px; color: #c9cfdb; }
+.ls-queue-bottom { margin-top: 5px; font-size: 11.5px; color: #9aa3b5; }
+.ls-chip { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap; background: #e9e6df; color: #4d5466; }
+.ls-side .ls-chip { background: #343d50; color: #c9cfdb; }
+.ls .ls-chip.is-review { background: var(--ls-ochre-soft); color: #7a4d0b; }
+.ls .ls-chip.is-requested { background: #343d50; color: #e9c58d; }
+.ls .ls-chip.is-approve { background: var(--ls-good-soft); color: var(--ls-good); }
+.ls .ls-chip.is-refer { background: var(--ls-warn-soft); color: var(--ls-warn); }
+.ls .ls-chip.is-decline { background: var(--ls-bad-soft); color: var(--ls-bad); }
+.ls-side-foot { margin-top: auto; padding: 18px 8px 0; font-size: 11.5px; color: #9aa3b5; }
+.ls-side-foot div { display: flex; gap: 6px; margin-top: 8px; }
+.ls .ls-side-foot button { background: transparent; border-color: #3a4459; color: #d9dde6; padding: 6px 10px; font-size: 12px; }
+.ls .ls-side-foot button:hover { background: var(--ls-ink-2); }
+
+/* Main */
+.ls-main { flex: 1; min-width: 0; padding: 26px 30px 34px; }
+.ls-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+.ls-crumb { font-size: 12px; color: var(--ls-muted); }
+.ls-crumb span { margin: 0 4px; }
+.ls h1 { margin-top: 6px; font-family: "Red Hat Display Variable", "Red Hat Display", Arial, sans-serif; font-size: 28px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.15; color: var(--ls-ink); }
+.ls-sub { margin-top: 6px !important; font-size: 13px; color: var(--ls-muted); }
+.ls-sub strong { color: var(--ls-text); font-weight: 600; }
+.ls-suggest { flex-shrink: 0; min-width: 132px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--ls-line); background: var(--ls-card); }
+.ls-suggest span { display: block; font-size: 11px; color: var(--ls-muted); }
+.ls-suggest strong { font-family: "Red Hat Display Variable", "Red Hat Display", Arial, sans-serif; font-size: 18px; font-weight: 600; }
+.ls-suggest.is-approve strong { color: var(--ls-good); }
+.ls-suggest.is-refer strong { color: var(--ls-warn); }
+.ls-suggest.is-decline strong { color: var(--ls-bad); }
+.ls-error { margin-top: 14px !important; padding: 10px 14px; border-radius: 8px; background: var(--ls-bad-soft); color: var(--ls-bad); font-size: 13px; }
+.ls-source { display: flex; align-items: flex-start; gap: 8px; margin-top: 16px !important; font-size: 12.5px; color: var(--ls-muted); }
+.ls-source svg { flex-shrink: 0; margin-top: 2px; color: var(--ls-ochre); }
+.ls-source strong { color: var(--ls-text); font-weight: 600; }
+.ls-tabs { display: flex; gap: 2px; margin: 18px 0 16px; border-bottom: 1px solid var(--ls-line); overflow-x: auto; }
+.ls .ls-tabs button { border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; padding: 9px 12px; color: var(--ls-muted); font-weight: 500; white-space: nowrap; }
+.ls .ls-tabs button:hover { background: transparent; color: var(--ls-ink); }
+.ls .ls-tabs button[aria-selected="true"] { color: var(--ls-ink); border-bottom-color: var(--ls-ochre); font-weight: 600; }
+
+.ls-card { min-width: 0; background: var(--ls-card); border: 1px solid var(--ls-line); border-radius: 12px; padding: 18px 20px; } /* deslop-ok: Lendscope example owns its rounded theme. */
+.ls-card h2 { font-family: "Red Hat Display Variable", "Red Hat Display", Arial, sans-serif; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; color: var(--ls-ink); }
+.ls-card-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 12px; flex-wrap: wrap; }
+.ls-card-head .ls-fine { max-width: 520px; }
+.ls-fine { font-size: 12px; color: var(--ls-muted); line-height: 1.6; }
+.ls-afford { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.ls-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.ls-metric { padding: 13px 15px; background: var(--ls-card); border: 1px solid var(--ls-line); border-radius: 10px; }
+.ls-metric span { display: block; font-size: 11.5px; color: var(--ls-muted); }
+.ls-metric strong { display: block; margin-top: 4px; font-variant-numeric: tabular-nums; font-size: 19px; font-weight: 500; color: var(--ls-ink); }
+.ls-metric.is-bad strong { color: var(--ls-bad); }
+.ls-split-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+.ls-split h2 { font-size: 14px; color: var(--ls-muted); font-weight: 500; }
+.ls-split h2 strong { display: inline-block; margin: 2px 4px 0 0; font-variant-numeric: tabular-nums; font-size: 26px; font-weight: 500; color: var(--ls-ink); }
+.ls-split h2 > span { font-size: 12px; }
+.ls-split h2 { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0; }
+.ls-split h2 > :first-child { flex-basis: 100%; font-size: 14px; }
+.ls-split-head p { margin-top: 6px !important; font-size: 12px; color: var(--ls-muted); }
+.ls-headroom { flex-shrink: 0; text-align: right; padding: 9px 13px; border-radius: 10px; background: var(--ls-good-soft); color: var(--ls-good); }
+.ls-headroom span { display: block; font-size: 11.5px; }
+.ls-headroom strong { font-variant-numeric: tabular-nums; font-size: 19px; font-weight: 500; }
+.ls-headroom.is-bad { background: var(--ls-bad-soft); color: var(--ls-bad); }
+.ls-bar { display: flex; height: 14px; margin-top: 18px; border-radius: 7px; overflow: hidden; background: #efebe3; }
+.ls-bar span { height: 100%; }
+.ls-bar span + span { border-left: 2px solid var(--ls-card); }
+.ls .ls-c-living { background: #c9c2b2; }
+.ls .ls-c-debt { background: #6b7385; }
+.ls .ls-c-instalment { background: var(--ls-ochre); }
+.ls .ls-c-headroom { background: #7fb293; }
+.ls-legend { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 12px !important; font-size: 12px; color: var(--ls-muted); }
+.ls-legend li { display: flex; align-items: center; gap: 7px; }
+.ls-legend li > span { width: 10px; height: 10px; border-radius: 3px; }
+.ls-legend strong { font-variant-numeric: tabular-nums; font-weight: 500; color: var(--ls-text); }
+.ls-over { margin-top: 10px !important; font-size: 12.5px; color: var(--ls-bad); }
+.ls-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.ls-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.ls-flags { display: grid; gap: 10px; margin-top: 12px !important; }
+.ls-flags li { display: flex; gap: 10px; }
+.ls-flags svg { flex-shrink: 0; margin-top: 1px; }
+.ls-flags strong { display: block; font-size: 13px; font-weight: 600; }
+.ls-flags span { display: block; font-size: 12px; color: var(--ls-muted); }
+.ls-flags .is-ok svg { color: var(--ls-good); }
+.ls-flags .is-watch svg { color: var(--ls-ochre); }
+.ls-flags .is-risk svg, .ls-flags .is-risk strong { color: var(--ls-bad); }
+
+.ls-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.ls-table th, .ls-table td { padding: 8px 6px; border-top: 1px solid var(--ls-line); text-align: left; vertical-align: middle; }
+.ls-table thead th { border-top: 0; font-size: 11px; font-weight: 500; color: var(--ls-muted); }
+.ls-table tbody th { font-weight: 500; }
+.ls-table td:last-child, .ls-table thead th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.ls-basis { margin-top: 8px; }
+.ls-basis td { font-variant-numeric: tabular-nums; }
+.ls-basis td:last-child { color: var(--ls-ochre); font-weight: 600; }
+.ls-basis tr.is-used th, .ls-basis tr.is-used td { background: var(--ls-ochre-soft); }
+.ls-months { margin-top: 8px; }
+.ls-months td { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ls-mini { display: inline-block; height: 6px; margin-right: 7px; border-radius: 3px; vertical-align: middle; }
+.ls-mini.is-in { background: #7fb293; }
+.ls-mini.is-out { background: #c9c2b2; }
+.ls .is-negative { color: var(--ls-bad); }
+.ls .is-credit { color: var(--ls-good); }
+.ls-table select { max-width: 100%; padding: 5px 8px; border: 1px solid var(--ls-line); border-radius: 7px; background: var(--ls-card); font-size: 12px; }
+.ls-groups td:nth-child(3) { font-variant-numeric: tabular-nums; color: var(--ls-muted); }
+.ls-groups tr.is-debt th, .ls-groups tr.is-gambling th, .ls-groups tr.is-salary th { font-weight: 600; }
+.ls-groups tr.is-gambling th, .ls-groups tr.is-loan_in th { color: var(--ls-bad); }
+.ls-search { display: flex; align-items: center; gap: 7px; padding: 6px 10px; border: 1px solid var(--ls-line); border-radius: 8px; color: var(--ls-muted); background: var(--ls-card); }
+.ls-search input { border: 0; outline: 0; background: transparent; width: 190px; font-size: 13px; }
+.ls-scroll { max-height: 470px; overflow: auto; }
+.ls-statement td:first-child { white-space: nowrap; color: var(--ls-muted); }
+.ls-statement td:nth-child(4) { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.ls-statement td:last-child { white-space: nowrap; color: var(--ls-muted); }
+.ls-statement thead th:nth-child(4) { text-align: right; }
+.ls-statement thead th { position: sticky; top: 0; background: var(--ls-card); z-index: 1; }
+.ls-empty { padding: 16px 6px; }
+
+/* Request */
+.ls-request { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 28px; margin-top: 22px; padding: 26px; background: var(--ls-card); border: 1px solid var(--ls-line); border-radius: 12px; } /* deslop-ok: Lendscope example owns its rounded theme. */
+.ls-request h2 { font-family: "Red Hat Display Variable", "Red Hat Display", Arial, sans-serif; font-size: 20px; font-weight: 600; color: var(--ls-ink); letter-spacing: -0.015em; }
+.ls-request-copy { display: grid; gap: 14px; justify-items: start; align-content: start; }
+.ls-request-copy > p { color: var(--ls-muted); font-size: 13.5px; line-height: 1.65; max-width: 460px; }
+.ls-link { display: flex; align-items: center; gap: 8px; max-width: 100%; padding: 6px 6px 6px 12px; border: 1px solid var(--ls-line); border-radius: 8px; background: var(--ls-paper); }
+.ls-link code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; font-size: 12px; }
+.ls-link button { flex-shrink: 0; padding: 5px 10px; font-size: 12px; }
+.ls-steps { display: grid; gap: 4px; align-content: start; padding: 4px 0 0 !important; }
+.ls-steps li { display: flex; align-items: center; gap: 11px; padding: 9px 0; font-size: 13px; color: var(--ls-muted); }
+.ls-steps li > span { display: grid; place-items: center; flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--ls-line); font-variant-numeric: tabular-nums; font-size: 11px; background: var(--ls-paper); }
+.ls-steps li.is-done { color: var(--ls-text); }
+.ls-steps li.is-done > span { background: var(--ls-good); border-color: var(--ls-good); color: #fff; }
+.ls-steps li.is-now { color: var(--ls-ink); font-weight: 600; }
+.ls-steps li.is-now > span { border-color: var(--ls-ochre); color: var(--ls-ochre); background: var(--ls-ochre-soft); }
+
+/* Decision */
+.ls-form { display: grid; gap: 14px; margin-top: 12px; }
+.ls-form fieldset { border: 0; display: flex; gap: 8px; flex-wrap: wrap; }
+.ls-form legend { font-size: 12px; color: var(--ls-muted); margin-bottom: 8px; }
+.ls-form fieldset label { display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; border: 1px solid var(--ls-line); border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 13px; }
+.ls-form fieldset label.is-checked { border-color: var(--ls-ink); background: var(--ls-paper); }
+.ls-form fieldset label span { font-size: 10.5px; font-weight: 600; color: var(--ls-ochre); }
+.ls-form fieldset input { accent-color: var(--ls-ink); margin: 0; }
+.ls-form > label { display: grid; gap: 6px; font-size: 12px; color: var(--ls-muted); }
+.ls-form textarea { resize: vertical; padding: 10px 12px; border: 1px solid var(--ls-line); border-radius: 8px; background: var(--ls-card); font-size: 13px; }
+.ls-form .ls-primary { justify-self: start; }
+.ls-decided { display: grid; gap: 10px; justify-items: start; margin-top: 12px; }
+.ls-decided > p:nth-child(2) { font-size: 13.5px; }
+.ls-log { display: grid; gap: 10px; margin-top: 12px !important; font-size: 13px; }
+.ls-log span { display: block; font-size: 11.5px; color: var(--ls-muted); }
+
+@media (max-width: 1100px) {
+  .ls-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ls-two, .ls-request { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .ls { flex-direction: column; }
+  .ls-side { flex: none; padding: 16px 12px; }
+  .ls-side-label { margin-top: 16px !important; }
+  .ls-queue { flex-direction: row; overflow-x: auto; }
+  .ls .ls-queue button { flex: 0 0 236px; }
+  .ls-card { overflow-x: auto; padding: 16px; }
+  .ls-mini { display: none; }
+  .ls-request { padding: 20px; }
+  .ls-side-foot { padding-top: 12px; }
+  .ls-main { padding: 20px 16px 28px; }
+  .ls-head { flex-direction: column; }
+  .ls-split-head { flex-direction: column; }
+  .ls-headroom { text-align: left; }
+  .ls-metric strong { font-size: 16px; }
+  .ls-groups thead th:nth-child(3), .ls-groups td:nth-child(3), .ls-statement thead th:last-child, .ls-statement td:last-child { display: none; }
+  .ls-search input { width: 140px; }
+}
+@media (prefers-reduced-motion: reduce) { .ls button { transition: none; } }
