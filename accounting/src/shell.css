@@ -1,0 +1,79 @@
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+  font-family: "Red Hat Text Variable", Arial, sans-serif;
+  background: #f0f5ef;
+  color: #263f33;
+}
+#root > .ll {
+  min-height: 100vh;
+  border: 0;
+  border-radius: 0;
+}
+.auth {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  box-sizing: border-box;
+}
+.auth > div {
+  box-sizing: border-box;
+  max-width: 440px;
+  width: 100%;
+  padding: 32px;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px #203e3610;
+}
+.auth-wordmark {
+  font-family: "Red Hat Display Variable", Arial, sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #203e36;
+}
+.auth h1 {
+  font-family: "Red Hat Display Variable", Arial, sans-serif;
+  font-size: 32px;
+  line-height: 1.2;
+}
+.auth p,
+.auth small {
+  color: #607265;
+  line-height: 1.6;
+}
+.auth form {
+  margin: 30px 0;
+}
+.auth label {
+  display: grid;
+  gap: 8px;
+}
+.auth input {
+  border: 1px solid #b4c6ae;
+  background: #fff;
+  border-radius: 10px;
+  font: inherit;
+  padding: 12px;
+  margin-bottom: 18px;
+}
+.auth button {
+  background: #38674f;
+  color: #fff;
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 24px;
+  font: inherit;
+  cursor: pointer;
+}
+.auth [role="alert"] {
+  color: #a13b27;
+}
+.auth :focus-visible {
+  outline: 2px solid #4b805e;
+  outline-offset: 3px;
+}
+
+.auth button:hover { background:#203e36; }
