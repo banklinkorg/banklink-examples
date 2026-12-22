@@ -11,6 +11,9 @@ const row = z.object({
   direction: z.enum(["debit", "credit"]),
   reference: z.string().nullable().optional(),
 });
+/** The bank's day. BankLink can send a UTC timestamp, and South Africa is two hours ahead all year. */
+export const bankDay = (date: string) =>
+  date.length === 10 ? date : new Date(Date.parse(date) + 2 * 60 * 60 * 1000).toISOString().slice(0, 10);
 export function normalise(account: string, input: unknown): Transaction {
   const t = row.parse(input);
   const cents = Math.round(Math.abs(t.amount) * 100);
@@ -19,7 +22,7 @@ export function normalise(account: string, input: unknown): Transaction {
   return {
     id: `banklink:${account}:${t.external_id}`,
     account,
-    date: t.date.slice(0, 10),
+    date: bankDay(t.date),
     description: t.description,
     amount: t.direction === "debit" ? -cents : cents,
     source: "banklink",

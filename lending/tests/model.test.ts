@@ -124,3 +124,11 @@ test("BankLink rows normalise to cents and keep three months", () => {
   const kept = lastThreeMonths(["2026-07-31", "2026-08-01", "2026-10-30"].map((d, i) => ({ ...t, id: String(i), date: d })));
   assert.deepEqual(kept.map((k) => k.date), ["2026-08-01", "2026-10-30"]);
 });
+test("dates are the bank's own day, not the UTC day before", () => {
+  const row = { id: "x", external_id: "x", description: "RENT", amount: 9000, currency: "ZAR", direction: "debit" };
+  const day = (date: string) => normalise("a", { ...row, date }).date;
+  assert.equal(day("2026-10-31T22:00:00.000Z"), "2026-11-01"); // FNB and Nedbank: midnight on 1 November
+  assert.equal(day("2026-10-31T23:50:00.000Z"), "2026-11-01"); // Capitec: 01:50 on 1 November
+  assert.equal(day("2026-11-01T00:00:00.000Z"), "2026-11-01"); // Standard Bank
+  assert.equal(day("2026-11-01"), "2026-11-01"); // a plain day
+});

@@ -14,11 +14,15 @@ const row = z.object({
 });
 const cents = (rand: number) => Math.round(rand * 100);
 
+/** The bank's day. BankLink can send a UTC timestamp, and South Africa is two hours ahead all year. */
+export const bankDay = (date: string) =>
+  date.length === 10 ? date : new Date(Date.parse(date) + 2 * 60 * 60 * 1000).toISOString().slice(0, 10);
+
 /** Converts a BankLink transaction to integer cents with a suggested category the reviewer can change. */
 export function normalise(prefix: string, input: unknown): Transaction {
   const t = row.parse(input);
   const amount = Math.abs(cents(t.amount));
-  const date = t.date.slice(0, 10);
+  const date = bankDay(t.date);
   z.string().date().parse(date);
   if (!Number.isSafeInteger(amount) || amount === 0) throw new Error("Unsupported transaction amount.");
   return {

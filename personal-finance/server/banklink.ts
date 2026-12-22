@@ -12,6 +12,9 @@ const row = z.object({
   direction: z.enum(["debit", "credit"]),
   reference: z.string().nullable().optional(),
 });
+/** The bank's day. BankLink can send a UTC timestamp, and South Africa is two hours ahead all year. */
+export const bankDay = (date: string) =>
+  date.length === 10 ? date : new Date(Date.parse(date) + 2 * 60 * 60 * 1000).toISOString().slice(0, 10);
 /** Local illustrative merchant matching, not BankLink enrichment. Unknown descriptions stay visible. */
 export function merchantFor(description: string): string {
   const text = description.toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -32,7 +35,7 @@ export function normalise(
 ): Transaction {
   const t = row.parse(input);
   const amount = Math.round(Math.abs(t.amount) * 100);
-  const date = t.date.slice(0, 10);
+  const date = bankDay(t.date);
   z.string().date().parse(date);
   if (!Number.isSafeInteger(amount) || amount === 0)
     throw new Error("Unsupported transaction amount.");
